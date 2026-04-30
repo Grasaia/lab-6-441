@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise & Sunset Dashboard</title>
+    <meta name="description" content="Dashboard to view sunrise and sunset times for various locations worldwide.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="dashboard-header">
+        <h1>🌞 Solis Dashboard 🌛</h1>
+        <p>Explore sunrise and sunset data across the globe.</p>
+    </header>
+
+    <main class="dashboard-main">
+        <section class="controls-section">
+            <div class="control-group">
+                <label for="location-select">Select a Location:</label>
+                <select id="location-select">
+                    <option value="" disabled selected>-- Choose a City --</option>
+                    <option value="new-york" data-lat="40.7128" data-lng="-74.0060">New York, USA</option>
+                    <option value="london" data-lat="51.5074" data-lng="-0.1278">London, UK</option>
+                    <option value="tokyo" data-lat="35.6895" data-lng="139.6917">Tokyo, Japan</option>
+                    <option value="sydney" data-lat="-33.8688" data-lng="151.2093">Sydney, Australia</option>
+                    <option value="paris" data-lat="48.8566" data-lng="2.3522">Paris, France</option>
+                    <option value="los-angeles" data-lat="34.0522" data-lng="-118.2437">Los Angeles, USA</option>
+                    <option value="chicago" data-lat="41.8781" data-lng="-87.6298">Chicago, USA</option>
+                    <option value="dubai" data-lat="25.2048" data-lng="55.2708">Dubai, UAE</option>
+                    <option value="rio" data-lat="-22.9068" data-lng="-43.1729">Rio de Janeiro, Brazil</option>
+                    <option value="cape-town" data-lat="-33.9249" data-lng="18.4241">Cape Town, South Africa</option>
+                </select>
+            </div>
+            <button id="search-btn" class="primary-btn">Get Solar Data</button>
+        </section>
+
+        <!-- Placeholder area shown before search -->
+        <section id="placeholder-container" class="state-container visible">
+            <div class="placeholder-content">
+                <div class="placeholder-icon">🌍</div>
+                <h2>Awaiting Your Request</h2>
+                <p>Select a location from the dropdown above and hit search to view solar data.</p>
+            </div>
+        </section>
+
+        <!-- Loading state -->
+        <section id="loading-container" class="state-container hidden">
+            <div class="spinner"></div>
+            <p>Fetching solar data...</p>
+        </section>
+
+        <!-- Error state -->
+        <section id="error-container" class="state-container hidden error">
+            <h2>Oops!</h2>
+            <p id="error-message">Something went wrong.</p>
+        </section>
+
+        <!-- Results area -->
+        <section id="results-container" class="results-grid hidden">
+            <!-- Today Card -->
+            <article class="data-card" id="card-today">
+                <div class="card-header">
+                    <h2>Today</h2>
+                    <span class="date-display" id="date-today"></span>
+                </div>
+                <div class="data-grid">
+                    <div class="data-item"><span class="label">Sunrise</span><span class="value" id="today-sunrise">--</span></div>
+                    <div class="data-item"><span class="label">Sunset</span><span class="value" id="today-sunset">--</span></div>
+                    <div class="data-item"><span class="label">Dawn</span><span class="value" id="today-dawn">--</span></div>
+                    <div class="data-item"><span class="label">Dusk</span><span class="value" id="today-dusk">--</span></div>
+                    <div class="data-item"><span class="label">Day Length</span><span class="value" id="today-length">--</span></div>
+                    <div class="data-item"><span class="label">Solar Noon</span><span class="value" id="today-noon">--</span></div>
+                    <div class="data-item"><span class="label">Time Zone</span><span class="value" id="today-timezone">--</span></div>
+                </div>
+            </article>
+
+            <!-- Tomorrow Card -->
+            <article class="data-card" id="card-tomorrow">
+                <div class="card-header">
+                    <h2>Tomorrow</h2>
+                    <span class="date-display" id="date-tomorrow"></span>
+                </div>
+                <div class="data-grid">
+                    <div class="data-item"><span class="label">Sunrise</span><span class="value" id="tom-sunrise">--</span></div>
+                    <div class="data-item"><span class="label">Sunset</span><span class="value" id="tom-sunset">--</span></div>
+                    <div class="data-item"><span class="label">Dawn</span><span class="value" id="tom-dawn">--</span></div>
+                    <div class="data-item"><span class="label">Dusk</span><span class="value" id="tom-dusk">--</span></div>
+                    <div class="data-item"><span class="label">Day Length</span><span class="value" id="tom-length">--</span></div>
+                    <div class="data-item"><span class="label">Solar Noon</span><span class="value" id="tom-noon">--</span></div>
+                    <div class="data-item"><span class="label">Time Zone</span><span class="value" id="tom-timezone">--</span></div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>Sunrise & Sunset Data provided by <a href="https://sunrisesunset.io/" target="_blank" rel="noopener noreferrer">SunriseSunset.io</a> API.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
